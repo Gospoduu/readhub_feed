@@ -46,6 +46,9 @@ class FeedCatalog:
     ):
         self._client = AsyncClient(base_url=str(api_settings.base_url))
 
+    async def aclose(self):
+        await self._client.aclose()
+
     async def get_published_sources(
             self,
             sources: set[tuple[uuid.UUID, uuid.UUID]],
